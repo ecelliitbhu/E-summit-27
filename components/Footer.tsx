@@ -1,164 +1,101 @@
 import Link from "next/link";
-import Image from "next/image";
-import { FaInstagram, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter, FaYoutube } from "react-icons/fa6";
 
+const SOCIALS = [
+  { href: "https://x.com/ecelliitbhu", label: "E-Cell IIT BHU on X", Icon: FaXTwitter },
+  { href: "https://www.instagram.com/ecelliitbhu/", label: "E-Cell IIT BHU on Instagram", Icon: FaInstagram },
+  { href: "https://www.linkedin.com/company/ecelliitbhu/", label: "E-Cell IIT BHU on LinkedIn", Icon: FaLinkedin },
+  { href: "https://www.youtube.com/c/ecelliitbhu", label: "E-Cell IIT BHU on YouTube", Icon: FaYoutube },
+];
+
+const SUMMIT_LINKS = [
+  { href: "/events", text: "Events" },
+  { href: "/speakers", text: "Speakers" },
+  { href: "/itinerary", text: "Itinerary" },
+  { href: "/partners", text: "Partners" },
+  { href: "/contact", text: "Contact" },
+];
+
+const ECELL_LINKS = [
+  { href: "https://techstars-weekend.vercel.app/", text: "Startup Weekend Varanasi" },
+  { href: "https://www.ecelliitbhu.in/cd/", text: "Campus Ambassador" },
+];
+
 export default function Footer() {
-  const linksData = [
-    {
-      href: "https://techstars-weekend.vercel.app/",
-      text: "Startup Weekend Varanasi",
-    },
-    {
-      href: "https://www.ecelliitbhu.in/cd/",
-      text: "Campus Ambassador",
-    },
-  ];
-
   return (
-    <footer className="bg-transparent py-10 w-full px-4 sm:px-6">
-      <div className="flex flex-col items-center space-y-10 max-w-7xl mx-auto">
-        
-        {/* Social Links */}
-        <div className="flex justify-center gap-6">
-          <Link
-            className="hover:scale-110 transition-transform duration-300"
-            href="https://x.com/ecelliitbhu"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaXTwitter className="text-gray-700 dark:text-gray-300 text-2xl hover:text-black dark:hover:text-white" />
+    <footer className="relative z-20 w-full border-t border-[#F5EFE6]/10 bg-[#07111D] text-[#F5EFE6]">
+      <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-16 sm:px-10 md:grid-cols-12 md:py-20 lg:px-16">
+        <div className="md:col-span-6">
+          <Link href="/" className="inline-block" aria-label="E-Summit'27 home">
+            <img
+              src="/brand/logo-main.webp"
+              alt="IIT BHU's E-Summit'27: Dawn of the Defiant"
+              width={640}
+              height={217}
+              className="-ml-3 h-auto w-[17rem] sm:w-[19rem]"
+            />
           </Link>
-
-          <Link
-            className="hover:scale-110 transition-transform duration-300"
-            href="https://www.instagram.com/ecelliitbhu/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaInstagram className="text-pink-600 text-2xl hover:text-pink-700" />
-          </Link>
-
-          <Link
-            className="hover:scale-110 transition-transform duration-300"
-            href="https://www.linkedin.com/company/ecelliitbhu/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaLinkedin className="text-blue-600 text-2xl hover:text-blue-700" />
-          </Link>
-
-          <Link
-            className="hover:scale-110 transition-transform duration-300"
-            href="https://www.youtube.com/c/ecelliitbhu"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaYoutube className="text-red-600 text-2xl hover:text-red-700" />
-          </Link>
+          <p className="mt-8 max-w-[28rem] text-sm leading-relaxed text-[#F5EFE6]/65">
+            E-Cell, IIT BHU Varanasi is a non-profit organization established to nurture the
+            entrepreneurial culture in our college and open doors for the next generation of
+            startup founders, entrepreneurs, and change makers to leave behind a legacy!
+          </p>
+          <ul className="mt-8 flex gap-3">
+            {SOCIALS.map(({ href, label, Icon }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-[#F5EFE6]/20 text-[#F5EFE6]/80 transition-colors duration-300 hover:border-transparent hover:bg-[#F5EFE6] hover:text-[#07111D]"
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Navigation Links */}
-        <nav className="rounded-full border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm px-6 sm:px-8 py-3 shadow-sm">
-          <ul className="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
-            {linksData.map((link, index) => (
-              <li key={index}>
+        <nav aria-label="Summit" className="md:col-span-3">
+          <h2 className="text-sm font-semibold text-[#FFBA75]">E-Summit</h2>
+          <ul className="mt-5 space-y-3">
+            {SUMMIT_LINKS.map((l) => (
+              <li key={l.href}>
                 <Link
-                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                  href={link.href}
+                  href={l.href}
+                  className="text-[15px] text-[#F5EFE6]/75 underline-offset-4 transition-colors hover:text-[#F5EFE6] hover:underline"
                 >
-                  {link.text}
+                  {l.text}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Map and QR Code Section (Naksha Map temporarily commented out) */}
-        {/* <div className="w-full max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-            
-            <Link
-              href="https://naksha.tech/"
-              target="_blank"
-              rel="noreferrer"
-              className="lg:col-span-2 block relative h-[280px] sm:h-[350px] lg:h-[400px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-700 group"
-            >
-              <div className="absolute inset-0 -bottom-16">
-                <iframe
-                  src="https://naksha.tech/" 
-                  width="100%"
-                  height="calc(100% + 64px)"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="E-Cell IIT BHU Location"
-                  className="w-full h-full grayscale-[20%] group-hover:grayscale-0 transition-all duration-500 pointer-events-none"
-                />
-              </div>
-              
-              <div 
-                className="absolute inset-0 cursor-pointer z-10" 
-                style={{ backgroundColor: 'rgba(0, 0, 0, 0)' }}
-              />
-              
-              <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 md:right-auto md:w-64 z-20">
-                <div className="flex items-center gap-2 sm:gap-3 bg-blue-500 group-hover:bg-blue-600 text-white p-2.5 sm:p-3 rounded-xl shadow-lg backdrop-blur-md transition-all duration-300 transform group-hover:-translate-y-1">
-                  <div className="bg-white/20 p-1.5 sm:p-2 rounded-lg">
-                    <FaMapMarkerAlt className="text-white text-sm sm:text-base" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-xs sm:text-sm font-bold">Search directions</span>
-                    <span className="text-[9px] sm:text-[10px] opacity-90">Click to view route</span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            <div className="flex flex-col justify-center items-center bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 h-[320px] sm:h-[350px] lg:h-[400px]">
-              <Link
-                href="https://naksha.tech/"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex flex-col items-center"
-              >
-                <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-64 lg:h-64 mb-4 sm:mb-6 p-2 sm:p-3 border-2 border-dashed border-gray-300 rounded-2xl group-hover:border-blue-500 transition-colors duration-300 bg-white">
-                  <Image
-                    src="/images/NakSha.png"
-                    alt="Scan QR Code"
-                    fill
-                    className="object-contain p-2"
-                    sizes="(max-width: 640px) 176px, (max-width: 1024px) 208px, 256px"
-                  />
-                </div>
-                
-                <div className="text-center space-y-1">
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-100 group-hover:text-blue-600 transition-colors">
-                    Scan to Navigate
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                    Open location in maps
-                  </p>
-                </div>
-              </Link>
-            </div>
-
-          </div>
-        </div> */}
-
-        {/* Footer Text */}
-        <div className="text-center space-y-2 max-w-2xl text-gray-500 dark:text-gray-400">
-        <p className="mx-auto max-w-lg text-xs text-center">
-          E-Cell, IIT BHU Varanasi is a non-profit organization established
-          to nurture the entrepreneurial culture in our college and open
-          doors for the next generation of startup founders, entrepreneurs,
-          and change makers to leave behind a legacy!
+        <nav aria-label="E-Cell" className="md:col-span-3">
+          <h2 className="text-sm font-semibold text-[#FFBA75]">E-Cell IIT BHU</h2>
+          <ul className="mt-5 space-y-3">
+            {ECELL_LINKS.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[15px] text-[#F5EFE6]/75 underline-offset-4 transition-colors hover:text-[#F5EFE6] hover:underline"
+                >
+                  {l.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div className="border-t border-[#F5EFE6]/10">
+        <p className="mx-auto max-w-[88rem] px-5 py-6 text-xs text-[#F5EFE6]/55 sm:px-10 lg:px-16">
+          &copy; 2027 E-Cell IIT BHU. All rights reserved.
         </p>
-          <p className="text-xs font-semibold pt-4">
-            &copy; {new Date().getFullYear()} E-Cell IIT BHU. All rights reserved.
-          </p>
-        </div>
       </div>
     </footer>
   );

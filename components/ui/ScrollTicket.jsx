@@ -1,3 +1,5 @@
+"use client";
+
 import { useInView } from "react-intersection-observer";
 
 import { FaTicket } from "react-icons/fa6";

@@ -84,7 +84,6 @@
 //     </html>
 //   );
 // }
-"use client";
 
 import { cn } from "@/lib/utils";
 import { fontSans } from "@/lib/fonts";
