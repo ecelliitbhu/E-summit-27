@@ -2,11 +2,9 @@
 import React, { useState, useEffect, FunctionComponent, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, LogIn, LogOut, User as UserIcon, UserCheck, Sparkles } from "lucide-react";
-import logo from "@/public/logos/esummit27.png";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -15,8 +13,6 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { useESummitAuth } from "@/context/ESummitAuthContext";
 const navItems = [
 	{ name: "Events", link: "/events" },
@@ -37,10 +33,25 @@ const Navbar: FunctionComponent = () => {
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const hoverTimeout = useRef<NodeJS.Timeout | null>(null);
 	useEffect(() => {
-		const handleScroll = () => setScrolling(window.scrollY > 10);
-		handleScroll();
-		window.addEventListener("scroll", handleScroll);
-		return () => window.removeEventListener("scroll", handleScroll);
+		let last = window.scrollY > 10;
+		let raf = 0;
+		setScrolling(last);
+		const check = () => {
+			raf = 0;
+			const next = window.scrollY > 10;
+			if (next !== last) {
+				last = next;
+				setScrolling(next);
+			}
+		};
+		const handleScroll = () => {
+			if (!raf) raf = requestAnimationFrame(check);
+		};
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		return () => {
+			window.removeEventListener("scroll", handleScroll);
+			cancelAnimationFrame(raf);
+		};
 	}, []);
 	const handleSJEnter = () => {
 		if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
@@ -52,9 +63,6 @@ const Navbar: FunctionComponent = () => {
 		}, 120);
 	};
 	const closeMobileMenu = () => setIsMobileMenuOpen(false);
-	const gradientButtonStyle = {
-		background: "linear-gradient(90deg,#F86531,#C42F35,#13324F)",
-	};
 	return (
 		<>
 			{/* ================= HEADER ================= */}
@@ -75,8 +83,8 @@ const Navbar: FunctionComponent = () => {
             transition-all duration-300 ease-out
             ${
 				scrolling
-					? "bg-black/85 border border-white/15 shadow-[0_20px_40px_rgba(0,0,0,0.75)] backdrop-blur-2xl scale-[0.98]"
-					: "bg-black/75 border border-white/10 shadow-[0_8px_25px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+					? "bg-[#07111D]/[0.92] border border-[#F5EFE6]/[0.12] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9)] scale-[0.98]"
+					: "bg-[#07111D]/[0.78] border border-[#F5EFE6]/10 shadow-[0_12px_30px_-16px_rgba(0,0,0,0.8)]"
 			}
           `}
 				>
@@ -91,10 +99,10 @@ const Navbar: FunctionComponent = () => {
 							>
 								<Image
 									unoptimized
-									src={logo}
-									alt="E-Summit Logo"
+									src="/brand/logo-main.webp"
+									alt="E-Summit'27: Dawn of the Defiant"
 									width={170}
-									height={96}
+									height={58}
 									className={`
                     object-contain transition-transform duration-300
                     ${scrolling ? "scale-[0.9]" : "scale-100"}
@@ -305,19 +313,16 @@ const Navbar: FunctionComponent = () => {
 										</Button>
 									)}
 
-									<Link href="/payment?type=esummit">
-										<Button
-											className="
-												rounded-full text-[15px] font-bold text-white
-												px-4 py-1.5 h-auto
-												transition-transform duration-200
-												hover:scale-[1.04]
-												shadow-[0_0_18px_rgba(248,101,49,0.65)]
-											"
-											style={gradientButtonStyle}
-										>
-											Pass
-										</Button>
+									<Link
+										href="/payment?type=esummit"
+										className="group inline-flex h-10 items-center gap-2.5 rounded-full bg-[#F5EFE6] pl-4 pr-1.5 text-[14px] font-bold text-[#07111D] shadow-[0_10px_24px_-12px_rgba(248,101,49,0.9)] transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-[0_14px_30px_-12px_rgba(248,101,49,1)]"
+									>
+										Get Pass
+										<span className="grid h-7 w-7 place-items-center rounded-full bg-[linear-gradient(100deg,#F86531,#C42F35_55%,#13324F)] text-[#F5EFE6] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-45">
+											<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
+												<path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+											</svg>
+										</span>
 									</Link>
 								</div>
 							</div>
@@ -366,7 +371,7 @@ const Navbar: FunctionComponent = () => {
 				{/* Dim background */}
 				<div
 					className={`
-            absolute inset-0 bg-blue/70 backdrop-blur-xl
+            absolute inset-0 bg-[#07111D]/85
             transition-opacity duration-300
             ${isMobileMenuOpen ? "opacity-100" : "opacity-0"}
           `}
@@ -409,7 +414,7 @@ const Navbar: FunctionComponent = () => {
 											className={`
                         flex items-center justify-between
                         py-2.5
-                        border-b border-white/8
+                        border-b border-white/[0.08]
                       `}
 										>
 											<span
@@ -505,25 +510,14 @@ const Navbar: FunctionComponent = () => {
 							<Link
 								href="/payment?type=esummit"
 								onClick={closeMobileMenu}
+								className="flex h-12 w-full items-center justify-center rounded-full bg-[#F5EFE6] text-[15px] font-bold text-[#07111D] shadow-[0_12px_28px_-12px_rgba(248,101,49,0.9)] transition-colors duration-300 hover:bg-white"
 							>
-								<Button
-									className="
-                    w-full rounded-full font-semibold text-white
-                    py-2.5 text-[14px]
-                    transition-transform duration-200
-                    hover:scale-[1.02]
-                    shadow-[0_0_18px_rgba(248,101,49,0.65)]
-                  "
-									style={gradientButtonStyle}
-								>
-									Pass
-								</Button>
+								Get Summit Pass
 							</Link>
 						</div>
 					</nav>
 				</div>
 			</div>
-			<ToastContainer />
 		</>
 	);
 };
