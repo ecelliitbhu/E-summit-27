@@ -58,20 +58,14 @@ html.lenis body {
     .pv-investors { --rest: clamp(926px, 79.4vw, 1151px); }
     .pv-footer { --rest: 704px; }
 }
-.h-scene {
-    animation: h-scene-in 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.h-lockup > * {
-    animation: h-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.h-lockup > :nth-child(3) { animation-delay: 0.12s; }
-.h-lockup > :nth-child(4) { animation-delay: 0.24s; }
-.h-lockup > :nth-child(5) { animation-delay: 0.36s; }
-@keyframes h-scene-in {
-    from { opacity: 0.2; transform: scale(1.12); }
-}
-@keyframes h-rise {
-    from { opacity: 0.02; transform: translate3d(0, 40px, 0); }
+@media (max-height: 560px) {
+    .pv-hero .h-lockup {
+        padding-top: 6.5rem;
+        padding-bottom: 1rem;
+    }
+    .pv-hero .h-logo {
+        width: min(82vw, 72svh);
+    }
 }
 
 .pv-statement {
@@ -128,26 +122,6 @@ html.lenis body {
     color: #f86531;
 }
 
-.pv-outline-btn {
-    display: inline-flex;
-    align-items: center;
-    height: 2.6rem;
-    padding: 0 1.3rem;
-    border: 1px solid #f86531;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #ffb27e;
-    background: rgba(2, 4, 7, 0.45);
-    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-}
-.pv-outline-btn:hover {
-    background: #f86531;
-    color: #020407;
-    box-shadow: 0 0 30px rgba(248, 101, 49, 0.55);
-}
 .nm-statement {
     font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 500;
@@ -773,12 +747,9 @@ html.lenis body {
         position: relative;
         height: auto !important;
     }
-    .h-scene,
-    .h-lockup > * {
-        animation: none;
-    }
-    .pv-hero .h-lockup {
+    .pv-hero .h-top {
         position: relative;
+        inset: auto;
         min-height: 100svh;
     }
     .pv-hero .h-s1,

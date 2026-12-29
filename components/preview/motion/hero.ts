@@ -48,9 +48,9 @@ export function hero(track: HTMLElement, reduce: boolean) {
         },
       },
     });
-    tl.fromTo(".h-lockup", { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }, { opacity: 0, y: -80, scale: 0.9, filter: "blur(8px)", duration: 1, immediateRender: false }, 0.3)
-      .fromTo(".h-scene", { scale: 1, opacity: 1 }, { scale: 1.35, opacity: 0.16, duration: 2.2, immediateRender: false }, 0.3)
-      .fromTo(".h-s1", { opacity: 0, y: 80, scale: 0.94, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1 }, 1.1)
+    tl.fromTo(".h-lockup", { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)" }, { autoAlpha: 0, y: -80, scale: 0.9, filter: "blur(8px)", duration: 1, immediateRender: false }, 0.15)
+      .fromTo(".h-scene", { scale: 1, opacity: 1, transformOrigin: "52% 34%" }, { scale: 1.3, opacity: 0.18, duration: 1.8, immediateRender: false }, 0.15)
+      .fromTo(".h-s1", { opacity: 0, y: 80, scale: 0.94, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.15 }, 0.75)
       .to(".h-s1", { opacity: 0, y: -80, filter: "blur(10px)", duration: 1 }, 2.4)
       .fromTo(".h-s2", { opacity: 0, y: 80, scale: 0.94, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1 }, 3.0)
       .to(".h-s2", { opacity: 0, y: -80, filter: "blur(10px)", duration: 1 }, 4.3)

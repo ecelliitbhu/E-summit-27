@@ -81,7 +81,7 @@ export default function PaymentContent({ initialType, initialCity }: { initialTy
 	);
 
 	return (
-		<section className="w-screen md:mt-14 p-4">
+		<section className="w-full md:mt-14 p-4">
 			<h1 className="sr-only">Book E-Summit&apos;27 Passes</h1>
 			<div className="flex flex-col items-center justify-start w-full min-h-[80vh] pt-6">
 				{/* ---------------- TABS ---------------- */}
