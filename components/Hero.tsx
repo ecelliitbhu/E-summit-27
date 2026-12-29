@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import Image from "next/image";
 import Logo from "@/public/brand/esummit27-logo-1142.webp";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -39,7 +39,7 @@ const FIRST_FRAME = "/images/phoenix-intro-first.jpg";
 
 const mediaFit = "object-cover object-[72%_center] lg:object-center";
 
-const Hero: FunctionComponent = () => {
+const Hero: FunctionComponent<{ children?: React.ReactNode }> = ({ children }) => {
   const [introStage, setIntroStage] = useState<"ready" | "playing" | "settling" | "revealing" | "complete">(
     () => (introPlayed ? "complete" : "ready"),
   );
@@ -47,10 +47,6 @@ const Hero: FunctionComponent = () => {
   const startTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-
-  const { scrollYProgress } = useScroll();
-  const scale = useTransform(scrollYProgress, [0, 0.3], [1, 0.8]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
   const finishIntro = useCallback((immediate = false) => {
     introPlayed = true;
@@ -264,164 +260,160 @@ const Hero: FunctionComponent = () => {
         aria-hidden="true"
       />
 
-      <section
-        className="
-          relative left-1/2 -translate-x-1/2 w-screen
-          min-h-[calc(100svh+2rem)] md:min-h-[calc(100svh+3rem)] lg:min-h-[calc(100svh+4rem)]
-          -mt-8 md:-mt-12 lg:-mt-16
-          flex items-center overflow-hidden bg-[#0b1119]
-        "
-      >
-        {/* ---------- Background media ---------- */}
-        <div className="absolute inset-0 z-0">
-        {/* The same full-resolution poster is revealed beneath the intro layer. */}
-        <Image
-          src={POSTER}
-          alt=""
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          aria-hidden="true"
-          className={`${mediaFit} saturate-[1.18] contrast-[1.06] transition-opacity duration-1000 ease-in-out ${
-            introStage === "playing" ? "opacity-0" : "opacity-100"
-          }`}
-        />
+      <ToastContainer />
 
-        {/* Readability overlay: fades in together with the content */}
-          <div className="absolute inset-0 bg-black/20 lg:bg-gradient-to-r lg:from-black/35 lg:via-black/10 lg:to-transparent" />
-        </div>
-
-        {contentVisible && (
-          <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
-            {[
-              { left: "12%", top: "72%", drift: -18, delay: 0 },
-              { left: "24%", top: "82%", drift: 14, delay: 0.12 },
-              { left: "36%", top: "66%", drift: -12, delay: 0.24 },
-              { left: "51%", top: "78%", drift: 16, delay: 0.08 },
-              { left: "68%", top: "68%", drift: -14, delay: 0.2 },
-              { left: "84%", top: "81%", drift: 12, delay: 0.32 },
-            ].map((ember, index) => (
-              <motion.span
-                key={index}
-                className="absolute h-1 w-1 rounded-full bg-[#ffd29c] shadow-[0_0_12px_2px_rgba(248,101,49,0.72)]"
-                style={{ left: ember.left, top: ember.top }}
-                initial={{ opacity: 0, x: 0, y: 0, scale: 0.35 }}
-                animate={{
-                  opacity: [0, 0.85, 0],
-                  x: ember.drift,
-                  y: -92,
-                  scale: [0.35, 1, 0.2],
-                }}
-                transition={{ duration: 1.8, delay: ember.delay, ease: "easeOut" }}
-              />
-            ))}
-          </div>
-        )}
-
-      {/* ---------- Content ---------- */}
-      <motion.div
-        style={{ scale, opacity }}
-          className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-16"
-      >
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={contentVisible ? "visible" : "hidden"}
-          className="flex flex-col items-center text-center gap-2 max-w-3xl mx-auto"
-        >
-          {/* Gradient Heading */}
-          <motion.h2
-            variants={itemVariants}
-            className="text-sm md:text-base font-mono tracking-[0.34em] uppercase"
-            style={{
-              background: "linear-gradient(90deg, #F86531, #FFB27A)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            E-Cell, IIT (BHU) presents
-          </motion.h2>
-
-          {/* Logo with Glow Effect */}
-          <motion.div variants={itemVariants} className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-r from-[#F86531] to-[#C42F35] rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition duration-1000" />
+      <div className="pv-hero-track">
+        <section aria-labelledby="h-title" className="pv-hero sticky top-0 h-[100svh] overflow-hidden bg-[#020407]">
+          <h1 id="h-title" className="sr-only">E-Summit’27: Dawn of the Defiant</h1>
+          <div className="h-top absolute inset-x-0 bottom-0 -top-8 md:-top-12 lg:-top-16 flex items-center">
+            {/* ---------- Background media ---------- */}
+            <div className="h-scene absolute inset-0 z-0">
+            {/* The same full-resolution poster is revealed beneath the intro layer. */}
             <Image
+              src={POSTER}
+              alt=""
+              fill
+              priority
               unoptimized
-              src={Logo}
-              width={1142}
-              height={434}
-              alt="E-Summit'27 Logo"
-              className="relative z-10 h-auto w-[min(82vw,44rem)] drop-shadow-2xl transition-transform duration-500 hover:scale-105"
+              sizes="100vw"
+              aria-hidden="true"
+              className={`${mediaFit} saturate-[1.18] contrast-[1.06] transition-opacity duration-1000 ease-in-out ${
+                introStage === "playing" ? "opacity-0" : "opacity-100"
+              }`}
             />
-          </motion.div>
 
-          {/* Summit date and venue */}
-          <motion.p
-            variants={itemVariants}
-            className="mt-5 text-gray-100/90 text-sm sm:text-base md:text-lg tracking-[0.22em] uppercase"
-          >
-            March 2027 · IIT (BHU) Varanasi
-          </motion.p>
+            {/* Readability overlay: fades in together with the content */}
+              <div className="absolute inset-0 bg-black/20 lg:bg-gradient-to-r lg:from-black/35 lg:via-black/10 lg:to-transparent" />
+            </div>
 
-          {/* Buttons */}
-          <div className="mt-7 flex flex-col sm:flex-row gap-4 items-center justify-center w-full">
-            {/* E-Summit Button */}
+            {contentVisible && (
+              <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
+                {[
+                  { left: "12%", top: "72%", drift: -18, delay: 0 },
+                  { left: "24%", top: "82%", drift: 14, delay: 0.12 },
+                  { left: "36%", top: "66%", drift: -12, delay: 0.24 },
+                  { left: "51%", top: "78%", drift: 16, delay: 0.08 },
+                  { left: "68%", top: "68%", drift: -14, delay: 0.2 },
+                  { left: "84%", top: "81%", drift: 12, delay: 0.32 },
+                ].map((ember, index) => (
+                  <motion.span
+                    key={index}
+                    className="absolute h-1 w-1 rounded-full bg-[#ffd29c] shadow-[0_0_12px_2px_rgba(248,101,49,0.72)]"
+                    style={{ left: ember.left, top: ember.top }}
+                    initial={{ opacity: 0, x: 0, y: 0, scale: 0.35 }}
+                    animate={{
+                      opacity: [0, 0.85, 0],
+                      x: ember.drift,
+                      y: -92,
+                      scale: [0.35, 1, 0.2],
+                    }}
+                    transition={{ duration: 1.8, delay: ember.delay, ease: "easeOut" }}
+                  />
+                ))}
+              </div>
+            )}
+
+          {/* ---------- Content ---------- */}
+          <div className="h-lockup relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-16">
             <motion.div
-              variants={buttonVariants}
-              className="w-full sm:w-auto relative"
+              variants={containerVariants}
+              initial="hidden"
+              animate={contentVisible ? "visible" : "hidden"}
+              className="flex flex-col items-center text-center gap-2 max-w-3xl mx-auto"
             >
-              <Link href="/payment?type=esummit">
-                <button
-                  className="
-                    group w-full sm:w-auto min-w-[150px]
-                    bg-black/25 backdrop-blur-sm border border-[#F86531]
-                    text-white px-7 py-3.5 rounded-lg flex items-center justify-center gap-4 font-bold tracking-[0.14em] uppercase
-                    transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(248,101,49,0.6)]
-                    relative overflow-hidden
-                  "
-                >
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
-                  <span className="relative z-10 text-sm md:text-base pointer-events-none">
-                    Buy pass
-                  </span>
-                  <div className="relative z-10 w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                    <FaArrowRight className="text-[#F86531] text-sm" />
-                  </div>
-                </button>
-              </Link>
-            </motion.div>
+              {/* Gradient Heading */}
+              <motion.h2
+                variants={itemVariants}
+                className="text-sm md:text-base font-mono tracking-[0.34em] uppercase"
+                style={{
+                  background: "linear-gradient(90deg, #F86531, #FFB27A)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                E-Cell, IIT (BHU) presents
+              </motion.h2>
 
-            {/* Startup Expo Button */}
-            <motion.div
-              variants={buttonVariants}
-              className="w-full sm:w-auto relative"
-            >
-              <Link href="/payment?type=StartupExpo">
-                <button
-                  className="
-                    group w-full sm:w-auto min-w-[205px]
-                    bg-black/25 backdrop-blur-sm border border-[#F86531]
-                    text-white px-7 py-3.5 rounded-lg flex items-center justify-center gap-4 font-bold tracking-[0.14em] uppercase
-                    transition-all duration-300 hover:scale-105 hover:bg-[#C42F35]/20 hover:shadow-[0_0_30px_rgba(196,47,53,0.4)]
-                    relative
-                  "
+              {/* Logo with Glow Effect */}
+              <motion.div variants={itemVariants} className="relative group">
+                <div className="absolute -inset-4 bg-gradient-to-r from-[#F86531] to-[#C42F35] rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition duration-1000" />
+                <Image
+                  unoptimized
+                  src={Logo}
+                  width={1142}
+                  height={434}
+                  alt="E-Summit'27 Logo"
+                  className="h-logo relative z-10 h-auto w-[min(82vw,44rem)] drop-shadow-2xl transition-transform duration-500 hover:scale-105"
+                />
+              </motion.div>
+
+              {/* Summit date and venue */}
+              <motion.p
+                variants={itemVariants}
+                className="mt-5 text-gray-100/90 text-sm sm:text-base md:text-lg tracking-[0.22em] uppercase"
+              >
+                March 2027 · IIT (BHU) Varanasi
+              </motion.p>
+
+              {/* Buttons */}
+              <div className="mt-7 flex flex-col sm:flex-row gap-4 items-center justify-center w-full">
+                {/* E-Summit Button */}
+                <motion.div
+                  variants={buttonVariants}
+                  className="w-full sm:w-auto relative"
                 >
-                  <span className="relative z-10 text-sm md:text-base pointer-events-none text-white">
-                    Book expo stall
-                  </span>
-                  <div className="relative z-10 w-8 h-8 bg-[#C42F35] group-hover:bg-white rounded-full flex items-center justify-center transition-colors">
-                    <FaArrowRight className="text-white group-hover:text-[#C42F35] text-sm transition-colors" />
-                  </div>
-                </button>
-              </Link>
+                  <Link href="/payment?type=esummit">
+                    <button
+                      className="
+                        group w-full sm:w-auto min-w-[150px]
+                        bg-black/25 backdrop-blur-sm border border-[#F86531]
+                        text-white px-7 py-3.5 rounded-lg flex items-center justify-center gap-4 font-bold tracking-[0.14em] uppercase
+                        transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(248,101,49,0.6)]
+                        relative overflow-hidden
+                      "
+                    >
+                      <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
+                      <span className="relative z-10 text-sm md:text-base pointer-events-none">
+                        Buy pass
+                      </span>
+                      <div className="relative z-10 w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                        <FaArrowRight className="text-[#F86531] text-sm" />
+                      </div>
+                    </button>
+                  </Link>
+                </motion.div>
+
+                {/* Startup Expo Button */}
+                <motion.div
+                  variants={buttonVariants}
+                  className="w-full sm:w-auto relative"
+                >
+                  <Link href="/payment?type=StartupExpo">
+                    <button
+                      className="
+                        group w-full sm:w-auto min-w-[205px]
+                        bg-black/25 backdrop-blur-sm border border-[#F86531]
+                        text-white px-7 py-3.5 rounded-lg flex items-center justify-center gap-4 font-bold tracking-[0.14em] uppercase
+                        transition-all duration-300 hover:scale-105 hover:bg-[#C42F35]/20 hover:shadow-[0_0_30px_rgba(196,47,53,0.4)]
+                        relative
+                      "
+                    >
+                      <span className="relative z-10 text-sm md:text-base pointer-events-none text-white">
+                        Book expo stall
+                      </span>
+                      <div className="relative z-10 w-8 h-8 bg-[#C42F35] group-hover:bg-white rounded-full flex items-center justify-center transition-colors">
+                        <FaArrowRight className="text-white group-hover:text-[#C42F35] text-sm transition-colors" />
+                      </div>
+                    </button>
+                  </Link>
+                </motion.div>
+              </div>
             </motion.div>
           </div>
-        </motion.div>
-      </motion.div>
-
-        <ToastContainer />
-      </section>
+          </div>
+          {children}
+        </section>
+      </div>
     </>
   );
 };

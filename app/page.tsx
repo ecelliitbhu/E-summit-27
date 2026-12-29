@@ -18,8 +18,9 @@ export default function Home() {
   return (
     <div className={`pv-root relative w-full ${clash.variable} ${general.variable}`}>
       <Motion />
-      <PhoenixHero />
-      <SummitStory />
+      <PhoenixHero>
+        <SummitStory />
+      </PhoenixHero>
       <Collage />
       <Numbers />
       <Events />
